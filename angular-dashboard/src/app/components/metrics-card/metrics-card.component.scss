@@ -1,0 +1,82 @@
+.metrics-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  background: var(--card-bg);
+  color: var(--text-color);
+}
+
+.metrics-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.metrics-card.dark-theme {
+  background: var(--dark-card-bg);
+  color: var(--dark-text-color);
+}
+
+.metrics-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px;
+  font-size: 24px;
+}
+
+.metrics-icon.primary { 
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+}
+
+.metrics-icon.success { 
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); 
+}
+
+.metrics-icon.warning { 
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); 
+}
+
+.metrics-icon.danger { 
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); 
+}
+
+.metrics-content {
+  flex: 1;
+}
+
+.metrics-title {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+}
+
+.metrics-value {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text-color);
+}
+
+.metrics-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+:root {
+  --card-bg: #ffffff;
+  --text-color: #2c3e50;
+  --text-muted: #6c757d;
+}
+
+[data-theme="dark"] {
+  --card-bg: #2d3748;
+  --text-color: #e2e8f0;
+  --text-muted: #a0aec0;
+  --dark-card-bg: #2d3748;
+  --dark-text-color: #e2e8f0;
+}

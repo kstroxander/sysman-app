@@ -1,0 +1,22 @@
+<div class="map-container" 
+     [animate.enter]="'slideIn 0.6s ease-out'"
+     [animate.leave]="'slideOut 0.4s ease-in'">
+  <div class="map-header" 
+       [animate.enter]="'fadeIn 0.8s ease-in'"
+       [animate.leave]="'fadeOut 0.3s ease-in'">
+    <h5 class="map-title">
+      <i class="bi bi-geo-alt-fill"></i>
+      Distribución Geográfica
+    </h5>
+    <small class="map-subtitle">Ubicaciones de visitas alrededor del mundo</small>
+  </div>
+  <div class="map-wrapper" 
+       [animate.enter]="'fadeIn 0.8s ease-in'"
+       [animate.leave]="'fadeOut 0.3s ease-in'">
+    <div leaflet 
+         [leafletOptions]="mapOptions"
+         [leafletLayers]="layers"
+         (leafletMapReady)="onMapReady($event)">
+    </div>
+  </div>
+</div>

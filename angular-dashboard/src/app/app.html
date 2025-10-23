@@ -1,0 +1,181 @@
+<div class="app-container" [class.dark-theme]="isDarkTheme">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#">
+        <i class="bi bi-graph-up-arrow"></i>
+        Dashboard de Analíticas
+      </a>
+      <div class="navbar-nav ms-auto">
+        <button class="btn btn-outline-light" (click)="toggleTheme()">
+          <i [class]="themeIcon"></i>
+        </button>
+        <button class="btn btn-outline-light ms-2" (click)="refreshData()" [disabled]="loading">
+          <i class="bi bi-arrow-clockwise" [class.spin]="loading"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid mt-4">
+    <div class="row">
+      <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="dashboard-title">Resumen de Analíticas</h2>
+          <div class="last-updated" *ngIf="lastUpdated">
+            Última actualización: {{ lastUpdated | date:'medium' }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metrics Cards -->
+    <div class="row mb-4" *ngIf="!loading && metrics" 
+         [animate.enter]="'fadeInUp 0.5s ease-out'"
+         [animate.leave]="'fadeOut 0.3s ease-in'">
+      <div class="col-lg-3 col-md-6 mb-3" 
+           [animate.enter]="'fadeInUp 0.5s ease-out'"
+           [animate.leave]="'fadeOut 0.3s ease-in'">
+        <app-metrics-card
+          title="Visitas Totales"
+          [value]="metrics.totalVisits"
+          subtitle="Visitas de todos los tiempos"
+          icon="bi bi-eye-fill"
+          iconClass="primary"
+          [isDarkTheme]="isDarkTheme">
+        </app-metrics-card>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-3" 
+           [animate.enter]="'fadeInUp 0.5s ease-out'"
+           [animate.leave]="'fadeOut 0.3s ease-in'">
+        <app-metrics-card
+          title="Tiempo de Carga Promedio"
+          [value]="metrics.averageLoadTime"
+          subtitle="milisegundos"
+          icon="bi bi-speedometer2"
+          iconClass="success"
+          [isDarkTheme]="isDarkTheme">
+        </app-metrics-card>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-3" 
+           [animate.enter]="'fadeInUp 0.5s ease-out'"
+           [animate.leave]="'fadeOut 0.3s ease-in'">
+        <app-metrics-card
+          title="Tasa de Rebote"
+          [value]="metrics.bounceRate * 100"
+          subtitle="porcentaje"
+          icon="bi bi-arrow-up-right"
+          iconClass="warning"
+          [isDarkTheme]="isDarkTheme">
+        </app-metrics-card>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-3" 
+           [animate.enter]="'fadeInUp 0.5s ease-out'"
+           [animate.leave]="'fadeOut 0.3s ease-in'">
+        <app-metrics-card
+          title="Sesiones Únicas"
+          [value]="metrics.visitsByLocation.length"
+          subtitle="ubicaciones geográficas"
+          icon="bi bi-geo-alt-fill"
+          iconClass="danger"
+          [isDarkTheme]="isDarkTheme">
+        </app-metrics-card>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="row" *ngIf="loading">
+      <div class="col-12 text-center">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mt-2">Cargando datos de analíticas...</p>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div class="row" *ngIf="error">
+      <div class="col-12">
+        <div class="alert alert-danger" role="alert">
+          <h4 class="alert-heading">¡Error!</h4>
+          <p>{{ error }}</p>
+          <button class="btn btn-outline-danger" (click)="refreshData()">Intentar de Nuevo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts and Visualizations -->
+    <div class="row" *ngIf="!loading && metrics && !error"
+         [animate.enter]="'slideIn 0.6s ease-out'"
+         [animate.leave]="'slideOut 0.4s ease-in'">
+      <!-- Map Visualization -->
+      <div class="col-lg-8 mb-4"
+           [animate.enter]="'slideIn 0.6s ease-out'"
+           [animate.leave]="'slideOut 0.4s ease-in'">
+        <app-map-visualization
+          [locationData]="metrics.visitsByLocation">
+        </app-map-visualization>
+      </div>
+
+      <!-- Device Analytics -->
+      <div class="col-lg-4 mb-4"
+           [animate.enter]="'scaleIn 0.5s ease-out'"
+           [animate.leave]="'scaleOut 0.3s ease-in'">
+        <app-chart-visualization
+          title="Tipos de Dispositivos"
+          subtitle="Visitas por categoría de dispositivo"
+          iconClass="bi bi-laptop"
+          chartType="doughnut"
+          [data]="metrics.visitsByDevice"
+          dataKey="visitCount"
+          labelKey="deviceType">
+        </app-chart-visualization>
+      </div>
+
+      <!-- Operating Systems -->
+      <div class="col-lg-6 mb-4"
+           [animate.enter]="'slideUp 0.6s ease-out'"
+           [animate.leave]="'slideDown 0.4s ease-in'">
+        <app-chart-visualization
+          title="Sistemas Operativos"
+          subtitle="Visitas por sistema operativo"
+          iconClass="bi bi-window"
+          chartType="bar"
+          [data]="metrics.visitsByOS"
+          dataKey="visitCount"
+          labelKey="operatingSystem">
+        </app-chart-visualization>
+      </div>
+
+      <!-- Browsers -->
+      <div class="col-lg-6 mb-4"
+           [animate.enter]="'slideUp 0.6s ease-out'"
+           [animate.leave]="'slideDown 0.4s ease-in'">
+        <app-chart-visualization
+          title="Navegadores"
+          subtitle="Visitas por navegador"
+          iconClass="bi bi-browser-chrome"
+          chartType="bar"
+          [data]="metrics.visitsByBrowser"
+          dataKey="visitCount"
+          labelKey="browser">
+        </app-chart-visualization>
+      </div>
+
+      <!-- Top Pages -->
+      <div class="col-12 mb-4"
+           [animate.enter]="'fadeInUp 0.8s ease-out'"
+           [animate.leave]="'fadeOut 0.4s ease-in'">
+        <app-chart-visualization
+          title="Páginas Más Visitadas"
+          subtitle="Páginas más populares"
+          iconClass="bi bi-list-ol"
+          chartType="bar"
+          [chartOptions]="horizontalBarCharOptions"
+          [data]="metrics.topPages.slice(0, 10)"
+          dataKey="visitCount"
+          labelKey="pageUrl">
+        </app-chart-visualization>
+      </div>
+    </div>
+  </div>
+</div>

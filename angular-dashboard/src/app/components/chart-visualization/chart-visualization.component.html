@@ -1,0 +1,23 @@
+<div class="chart-container" 
+     [animate.enter]="'scaleIn 0.5s ease-out'"
+     [animate.leave]="'scaleOut 0.3s ease-in'">
+  <div class="chart-header" 
+       [animate.enter]="'slideUp 0.6s ease-out'"
+       [animate.leave]="'slideDown 0.4s ease-in'">
+    <h5 class="chart-title">
+      <i [class]="iconClass"></i>
+      {{ title }}
+    </h5>
+    <small class="chart-subtitle">{{ subtitle }}</small>
+  </div>
+  <div class="chart-wrapper" 
+       [animate.enter]="'slideUp 0.6s ease-out'"
+       [animate.leave]="'slideDown 0.4s ease-in'">
+    <canvas 
+      baseChart
+      [data]="chartData"
+      [options]="chartOptions"
+      [type]="chartType">
+    </canvas>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+<div class="card metrics-card" 
+     [class.dark-theme]="isDarkTheme"
+     [animate.enter]="'fadeInUp 0.5s ease-out'"
+     [animate.leave]="'fadeOut 0.3s ease-in'"
+     (mouseenter)="hoverState = 'hovered'"
+     (mouseleave)="hoverState = 'normal'">
+  <div class="card-body">
+    <div class="d-flex align-items-center">
+      <div class="metrics-icon" [class]="iconClass">
+        <i [class]="icon"></i>
+      </div>
+      <div class="metrics-content">
+        <h6 class="metrics-title">{{ title }}</h6>
+        <h3 class="metrics-value">{{ value | number }}</h3>
+        <small class="metrics-subtitle">{{ subtitle }}</small>
+      </div>
+    </div>
+  </div>
+</div>

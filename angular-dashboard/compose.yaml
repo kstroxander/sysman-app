@@ -1,0 +1,8 @@
+services:
+  dashboard:
+    build:
+      context: .
+    environment:
+      NODE_ENV: production
+    ports:
+      - 4200:80

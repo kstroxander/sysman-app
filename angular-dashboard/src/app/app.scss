@@ -1,0 +1,86 @@
+.app-container {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  transition: background-color 0.3s ease;
+}
+
+.app-container.dark-theme {
+  background-color: var(--dark-bg-color);
+}
+
+.dashboard-title {
+  color: var(--text-color);
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.last-updated {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.navbar-brand {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.btn-outline-light {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.alert {
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.spinner-border {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .dashboard-title {
+    font-size: 1.5rem;
+  }
+  
+  .last-updated {
+    font-size: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  
+  .navbar-brand {
+    font-size: 1.1rem;
+  }
+}
+
+/* Dark theme specific styles */
+[data-theme="dark"] {
+  .app-container {
+    background-color: var(--dark-bg-color);
+  }
+  
+  .dashboard-title {
+    color: var(--dark-text-color);
+  }
+  
+  .last-updated {
+    color: var(--dark-text-muted);
+  }
+}

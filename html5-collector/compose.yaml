@@ -1,0 +1,10 @@
+services:
+  collector:
+    build:
+      context: .
+    environment:
+      NODE_ENV: production
+    ports:
+      - 3000:80
+    env_file:
+      - .env.production

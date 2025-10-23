@@ -1,0 +1,5 @@
+name: sysman-app
+include:
+    - analytics-api/compose.yaml
+    - html5-collector/compose.yaml
+    - angular-dashboard/compose.yaml
